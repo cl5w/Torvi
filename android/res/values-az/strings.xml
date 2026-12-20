@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection">Qoruma</string>
+    <string name="state_on">Qorunur</string>
+    <string name="state_off">Söndürülüb</string>
+    <string name="denied">Torvi-nin işləməsi üçün VPN icazəsi lazımdır.</string>
+    <string name="failed">Torvi başladıla bilmədi.</string>
+    <string name="stats_line">%1$d bağlantı · %2$s</string>
+    <string name="apps">Tətbiqlər</string>
+    <string name="all_apps">Hamısı</string>
+    <string name="all_apps_long">Bütün tətbiqlər</string>
+    <string name="search">Axtar</string>
+    <plurals name="n_apps">
+        <item quantity="one">%d tətbiq</item>
+        <item quantity="other">%d tətbiq</item>
+    </plurals>
+    <string name="tap_hint">Halqaya toxunun</string>
+    <string name="connecting">Qoşulur…</string>
+    <string name="all_desc">Bütün tətbiqlər Torvi-dən keçir</string>
+    <plurals name="n_selected">
+        <item quantity="one">%d tətbiq seçilib</item>
+        <item quantity="other">%d tətbiq seçilib</item>
+    </plurals>
+</resources>

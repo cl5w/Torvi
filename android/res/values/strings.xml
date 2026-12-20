@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Torvi</string>
+    <string name="protection">Protection</string>
+    <string name="state_on">Protected</string>
+    <string name="state_off">Off</string>
+    <string name="denied">Torvi needs VPN permission to work.</string>
+    <string name="failed">Torvi could not start.</string>
+    <string name="stats_line">%1$d connections · %2$s</string>
+    <string name="apps">Apps</string>
+    <string name="all_apps">All</string>
+    <string name="all_apps_long">All apps</string>
+    <string name="search">Search</string>
+    <plurals name="n_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="tap_hint">Tap the ring</string>
+    <string name="connecting">Connecting…</string>
+    <string name="all_desc">All apps go through Torvi</string>
+    <plurals name="n_selected">
+        <item quantity="one">%d app selected</item>
+        <item quantity="other">%d apps selected</item>
+    </plurals>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection">Koruma</string>
+    <string name="state_on">Korunuyor</string>
+    <string name="state_off">Kapalı</string>
+    <string name="denied">Torvi\'nin çalışması için VPN izni gerekiyor.</string>
+    <string name="failed">Torvi başlatılamadı.</string>
+    <string name="stats_line">%1$d bağlantı · %2$s</string>
+    <string name="apps">Uygulamalar</string>
+    <string name="all_apps">Tümü</string>
+    <string name="all_apps_long">Tüm uygulamalar</string>
+    <string name="search">Ara</string>
+    <plurals name="n_apps">
+        <item quantity="one">%d uygulama</item>
+        <item quantity="other">%d uygulama</item>
+    </plurals>
+    <string name="tap_hint">Halkaya dokunun</string>
+    <string name="connecting">Bağlanıyor…</string>
+    <string name="all_desc">Tüm uygulamalar Torvi\'den geçiyor</string>
+    <plurals name="n_selected">
+        <item quantity="one">%d uygulama seçili</item>
+        <item quantity="other">%d uygulama seçili</item>
+    </plurals>
+</resources>

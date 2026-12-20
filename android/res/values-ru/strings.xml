@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection">Защита</string>
+    <string name="state_on">Защищено</string>
+    <string name="state_off">Выключено</string>
+    <string name="denied">Для работы Torvi нужно разрешение VPN.</string>
+    <string name="failed">Не удалось запустить Torvi.</string>
+    <string name="stats_line">Соединений: %1$d · %2$s</string>
+    <string name="apps">Приложения</string>
+    <string name="all_apps">Все</string>
+    <string name="all_apps_long">Все приложения</string>
+    <string name="search">Поиск</string>
+    <plurals name="n_apps">
+        <item quantity="one">%d приложение</item>
+        <item quantity="few">%d приложения</item>
+        <item quantity="many">%d приложений</item>
+        <item quantity="other">%d приложений</item>
+    </plurals>
+    <string name="tap_hint">Нажмите на кольцо</string>
+    <string name="connecting">Подключение…</string>
+    <string name="all_desc">Все приложения идут через Torvi</string>
+    <plurals name="n_selected">
+        <item quantity="one">Выбрано %d приложение</item>
+        <item quantity="few">Выбрано %d приложения</item>
+        <item quantity="many">Выбрано %d приложений</item>
+        <item quantity="other">Выбрано %d приложений</item>
+    </plurals>
+</resources>
