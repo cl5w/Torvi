@@ -25,4 +25,7 @@
         <item quantity="many">Выбрано %d приложений</item>
         <item quantity="other">Выбрано %d приложений</item>
     </plurals>
+    <string name="settings">Настройки</string>
+    <string name="about_title">О Torvi</string>
+    <string name="about_sub">Версия %1$s · Открыть страницу релизов</string>
 </resources>

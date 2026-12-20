@@ -21,4 +21,7 @@
         <item quantity="one">%d tətbiq seçilib</item>
         <item quantity="other">%d tətbiq seçilib</item>
     </plurals>
+    <string name="settings">Parametrlər</string>
+    <string name="about_title">Torvi haqqında</string>
+    <string name="about_sub">Versiya %1$s · Buraxılışlar səhifəsini aç</string>
 </resources>

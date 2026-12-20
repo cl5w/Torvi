@@ -17,18 +17,20 @@ import android.view.animation.LinearInterpolator;
 public class RingButton extends View {
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint wave = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF a = new RectF(), b = new RectF();
     private final ArgbEvaluator argb = new ArgbEvaluator();
     private int offColor = 0xFF4A4A4A, onColor = 0xFF4CC2FF;
-    private float level, spin;
-    private boolean on, busy;
-    private ValueAnimator levelAnim, spinAnim;
+    private float level, spin, pulse = -1f;
+    private boolean on, busy, pulsing;
+    private ValueAnimator levelAnim, spinAnim, pulseAnim;
     private float glowFor = -1;
 
     public RingButton(Context c) {
         super(c);
         ring.setStyle(Paint.Style.STROKE);
         ring.setStrokeCap(Paint.Cap.BUTT);
+        wave.setStyle(Paint.Style.STROKE);
         setClickable(true);
         setHapticFeedbackEnabled(true);
     }
@@ -58,6 +60,35 @@ public class RingButton extends View {
             invalidate();
         });
         levelAnim.start();
+    }
+
+    public void setPulsing(boolean value) {
+        if (value == pulsing) return;
+        pulsing = value;
+        if (pulseAnim != null) pulseAnim.cancel();
+        pulseAnim = null;
+        pulse = -1f;
+        if (value) {
+            pulseAnim = ValueAnimator.ofFloat(0f, 2800f);
+            pulseAnim.setDuration(2800);
+            pulseAnim.setStartDelay(600);
+            pulseAnim.setRepeatCount(ValueAnimator.INFINITE);
+            pulseAnim.setInterpolator(new LinearInterpolator());
+            pulseAnim.addUpdateListener(an -> {
+                float ms = (float) an.getAnimatedValue();
+                float t = ms < 1700f ? ms / 1700f : -1f;
+                pulse = t < 0f ? -1f : 1f - (1f - t) * (1f - t);
+                invalidate();
+            });
+            pulseAnim.start();
+        }
+        invalidate();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (pulseAnim != null) pulseAnim.cancel();
     }
 
     public void setBusy(boolean value) {
@@ -119,6 +150,13 @@ public class RingButton extends View {
             }
             glow.setAlpha((int) (255 * level));
             c.drawCircle(cx, cy, s * 0.5f, glow);
+        }
+
+        if (pulse >= 0f && level < 1f) {
+            wave.setColor(offColor);
+            wave.setStrokeWidth(r * 0.06f);
+            wave.setAlpha((int) (170 * (1f - pulse) * (1f - level)));
+            c.drawCircle(cx, cy, r * 1.2f + pulse * s * 0.13f, wave);
         }
 
         ring.setColor((Integer) argb.evaluate(level, offColor, onColor));

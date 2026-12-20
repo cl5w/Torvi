@@ -22,4 +22,7 @@
         <item quantity="one">%d app selected</item>
         <item quantity="other">%d apps selected</item>
     </plurals>
+    <string name="settings">Settings</string>
+    <string name="about_title">About Torvi</string>
+    <string name="about_sub">Version %1$s · Open the releases page</string>
 </resources>

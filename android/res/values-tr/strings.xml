@@ -21,4 +21,7 @@
         <item quantity="one">%d uygulama seçili</item>
         <item quantity="other">%d uygulama seçili</item>
     </plurals>
+    <string name="settings">Ayarlar</string>
+    <string name="about_title">Torvi hakkında</string>
+    <string name="about_sub">Sürüm %1$s · Sürümler sayfasını aç</string>
 </resources>

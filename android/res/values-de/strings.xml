@@ -21,4 +21,7 @@
         <item quantity="one">%d App ausgewählt</item>
         <item quantity="other">%d Apps ausgewählt</item>
     </plurals>
+    <string name="settings">Einstellungen</string>
+    <string name="about_title">Über Torvi</string>
+    <string name="about_sub">Version %1$s · Release-Seite öffnen</string>
 </resources>

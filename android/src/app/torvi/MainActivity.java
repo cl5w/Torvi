@@ -2,24 +2,18 @@ package app.torvi;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
-import android.content.pm.PackageManager;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.net.VpnService;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.Locale;
-import java.util.Set;
 
 public class MainActivity extends Activity {
     private static final int REQ_VPN = 1;
@@ -27,9 +21,7 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Ui ui;
     private RingButton ring;
-    private TextView status, statsLine, appsValue;
-    private LinearLayout appIcons;
-    private String iconsFor;
+    private TextView status, statsLine;
     private boolean waiting, shown;
 
     @Override
@@ -53,6 +45,15 @@ public class MainActivity extends Activity {
         root.setGravity(Gravity.CENTER_HORIZONTAL);
         root.setBackgroundColor(ui.bg);
         ui.edgeToEdge(root, ui.dp(20), ui.dp(16), ui.dp(8));
+
+        LinearLayout top = new LinearLayout(this);
+        Icon gear = new Icon(this, Icon.GEAR, ui.sub, ui.dark);
+        gear.setContentDescription(getString(R.string.settings));
+        gear.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        top.addView(gear, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        glp.leftMargin = -ui.dp(12);
+        root.addView(top, glp);
 
         root.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
@@ -78,69 +79,13 @@ public class MainActivity extends Activity {
         tlp.topMargin = ui.dp(6);
         root.addView(statsLine, tlp);
 
-        root.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1.3f));
-        root.addView(appsButton(), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1.4f));
 
         setContentView(root);
         root.requestApplyInsets();
         refresh();
     }
 
-    private View appsButton() {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        View line = new View(this);
-        line.setBackgroundColor(ui.border);
-        box.addView(line, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(0.7f))));
-
-        LinearLayout b = new LinearLayout(this);
-        b.setOrientation(LinearLayout.HORIZONTAL);
-        b.setGravity(Gravity.CENTER_VERTICAL);
-        b.setPadding(ui.dp(4), 0, ui.dp(2), 0);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(ui.dark ? 0x1AFFFFFF : 0x10000000), null, new ColorDrawable(0xFFFFFFFF)));
-        b.setClickable(true);
-        b.setOnClickListener(v -> startActivity(new Intent(this, AppsActivity.class)));
-
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        texts.addView(ui.label(getString(R.string.apps), 16, ui.text, true));
-        appsValue = ui.label("", 13, ui.sub, false);
-        appsValue.setPadding(0, ui.dp(2), 0, 0);
-        texts.addView(appsValue);
-        b.addView(texts, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        appIcons = new LinearLayout(this);
-        appIcons.setGravity(Gravity.CENTER_VERTICAL);
-        b.addView(appIcons);
-        TextView chevron = ui.label("›", 22, ui.sub, false);
-        chevron.setPadding(ui.dp(12), 0, 0, ui.dp(3));
-        b.addView(chevron);
-        box.addView(b, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ui.dp(68)));
-        iconsFor = null;
-        return box;
-    }
-
-    private void showIcons(boolean filtering, Set<String> pkgs) {
-        String key = filtering ? new java.util.TreeSet<>(pkgs).toString() : "";
-        if (key.equals(iconsFor)) return;
-        iconsFor = key;
-        appIcons.removeAllViews();
-        if (!filtering) return;
-        PackageManager pm = getPackageManager();
-        int n = 0;
-        for (String p : new java.util.TreeSet<>(pkgs)) {
-            if (n == 3) break;
-            try {
-                ImageView iv = new ImageView(this);
-                iv.setImageDrawable(pm.getApplicationIcon(p));
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26));
-                if (n > 0) lp.leftMargin = -ui.dp(7);
-                appIcons.addView(iv, lp);
-                n++;
-            } catch (PackageManager.NameNotFoundException ignored) {
-            }
-        }
-    }
     private void enable() {
         Intent i = VpnService.prepare(this);
         if (i != null) startActivityForResult(i, REQ_VPN);
@@ -183,6 +128,7 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         handler.removeCallbacks(tick);
+        ring.setPulsing(false);
     }
 
     private void refresh() {
@@ -197,12 +143,8 @@ public class MainActivity extends Activity {
         shown = true;
         status.setText(on ? getString(R.string.state_on) : getString(R.string.state_off));
         if (on) statsLine.setText(getString(R.string.stats_line, TorviVpn.active, bytes(TorviVpn.bytes)));
-        else statsLine.setText(waiting ? getString(R.string.connecting) : getString(R.string.tap_hint));
-        Set<String> sel = Apps.selected(this);
-        boolean filt = Apps.filtering(this);
-        int n = sel.size();
-        appsValue.setText(filt ? getResources().getQuantityString(R.plurals.n_selected, n, n) : getString(R.string.all_desc));
-        showIcons(filt, sel);
+        else statsLine.setText(waiting ? getString(R.string.connecting) : "");
+        ring.setPulsing(!on && !waiting);
     }
 
     static String bytes(long b) {
