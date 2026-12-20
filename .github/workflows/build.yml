@@ -1,0 +1,111 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build
+        shell: cmd
+        run: build.bat
+
+      - name: Stage
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item Torvi.exe out/Torvi.exe
+
+      - name: Upload unsigned
+        id: unsigned
+        uses: actions/upload-artifact@v7
+        with:
+          name: torvi-windows-unsigned
+          path: out/Torvi.exe
+
+      - name: Sign
+        if: startsWith(github.ref, 'refs/tags/v') && env.SIGNPATH_API_TOKEN != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: torvi
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Pick
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force final | Out-Null
+          $src = if (Test-Path signed/Torvi.exe) { 'signed/Torvi.exe' } else { 'out/Torvi.exe' }
+          Copy-Item $src final/Torvi.exe
+          Get-FileHash final/Torvi.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  Torvi.exe" } | Set-Content final/Torvi.exe.sha256
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: torvi-windows
+          path: final/
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+
+      - name: Build
+        working-directory: go
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p ../final
+          for arch in amd64 arm64; do
+            GOOS=linux GOARCH=$arch go build -trimpath -ldflags "-s -w" -o ../final/torvi-linux-$arch ./cmd/torvi
+          done
+          cd ../final && sha256sum torvi-linux-* > torvi-linux.sha256
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: torvi-linux
+          path: final/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: torvi-windows
+          path: dist
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: torvi-linux
+          path: dist
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Torvi.exe dist/Torvi.exe.sha256 dist/torvi-linux-amd64 dist/torvi-linux-arm64 dist/torvi-linux.sha256 \
+            --repo "$GITHUB_REPOSITORY" --title "Torvi $GITHUB_REF_NAME" --generate-notes
