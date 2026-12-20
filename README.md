@@ -1,3 +1,5 @@
+<img src="logo/torvi-1024.png" width="88" align="right" alt="">
+
 # Torvi
 
 Torvi is a small local proxy that gets around SNI-based DPI blocking. It runs entirely on your machine: no remote server, no account, no driver.

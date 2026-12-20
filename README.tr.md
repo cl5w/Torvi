@@ -1,3 +1,5 @@
+<img src="logo/torvi-1024.png" width="88" align="right" alt="">
+
 # Torvi
 
 Torvi, SNI tabanlı DPI engellerini aşmak için yazılmış küçük bir yerel proxy'dir. Tamamen bilgisayarınızda çalışır. Uzak bir sunucu, hesap ya da sürücü gerektirmez.
