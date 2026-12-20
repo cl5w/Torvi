@@ -28,7 +28,7 @@ Applications that ignore the system proxy (most games, some launchers) are not a
 
 ## Windows
 
-Download `Torvi.exe` from [Releases](../../releases) and run it. No installation is required. On first start Torvi enables itself and sets the per-user system proxy; clicking the ring turns it off and disables the proxy again. Closing the window keeps it in the tray; **Settings → Quit** exits completely and disables the proxy.
+Download `Torvi.exe` from [Releases](../../releases) and run it. Each release lists the SHA-256 of the file; v1.0.0 is on [VirusTotal](https://www.virustotal.com/gui/file/243b13fe14875d29b6e088260f716e1010e6df965e6cb79b531ddaaec340ca2e). No installation is required. On first start Torvi enables itself and sets the per-user system proxy; clicking the ring turns it off and disables the proxy again. Closing the window keeps it in the tray; **Settings → Quit** exits completely and disables the proxy.
 
 If GoodbyeDPI, zapret or a similar tool is running, Torvi lists it and asks before stopping it. Nothing is changed without confirmation, and their files are left in place.
 

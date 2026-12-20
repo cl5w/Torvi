@@ -18,7 +18,7 @@ Torvi trafiğinizi şifrelemez ya da tünellemez. Yalnızca TLS bağlantısını
 
 ## Windows
 
-[Releases](../../releases) sayfasından `Torvi.exe` dosyasını indirip çalıştırın. Kurulum gerekmez. İlk açılışta Torvi etkinleşir ve geçerli kullanıcı için sistem proxy'sini ayarlar. Halkaya tıkladığınızda kapanır ve proxy ayarını geri alır. Pencereyi kapattığınızda simge durumunda çalışmaya devam eder. **Ayarlar → Çıkış** uygulamayı tamamen kapatır.
+[Releases](../../releases) sayfasından `Torvi.exe` dosyasını indirip çalıştırın. Her sürümde dosyanın SHA-256 özeti yer alır; v1.0.0 [VirusTotal](https://www.virustotal.com/gui/file/243b13fe14875d29b6e088260f716e1010e6df965e6cb79b531ddaaec340ca2e) üzerinde taranmıştır. Kurulum gerekmez. İlk açılışta Torvi etkinleşir ve geçerli kullanıcı için sistem proxy'sini ayarlar. Halkaya tıkladığınızda kapanır ve proxy ayarını geri alır. Pencereyi kapattığınızda simge durumunda çalışmaya devam eder. **Ayarlar → Çıkış** uygulamayı tamamen kapatır.
 
 GoodbyeDPI, zapret veya benzeri bir araç çalışıyorsa Torvi bunları listeler ve durdurmadan önce onayınızı ister. Bu araçların dosyalarına dokunulmaz.
 
