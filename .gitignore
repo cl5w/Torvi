@@ -1,0 +1,16 @@
+*.exe
+dist/
+android/build/
+android/keystore/
+*.jks
+*.keystore
+EskileriKaldir.ps1
+logo/eski/
+logo/arayuz-secenekleri.png
+logo/secenekler.png
+logo/secenekler2.png
+logo/temalar.png
+docs/android-alt-secenekler.png
+docs/arayuz-yonleri.png
+docs/simge-secenekler.png
+docs/ust-secenekler.png
